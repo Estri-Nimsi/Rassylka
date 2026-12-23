@@ -145,16 +145,35 @@ async function main() {
         throw new Error('Не найден токен X-OWA-CANARY. Убедитесь, что вы вошли в почту.');
     }
 
-    const signatureHtml = `
+    // 1. Подпись для общих ящиков (abitur@mpgu.su и priem@mpgu.su)
+    const priemSignatureHtml = `
         <br><div style="font-size:12pt;color:#0070C0;font-family:'Times New Roman',Times,serif;font-weight:bold;font-style:italic;">
             <div>С Уважением!</div>
             <div>Отдел по обеспечению деятельности</div>
             <div>Приемной комиссии МПГУ</div>
             <div>Контактные номера телефонов:</div>
-            <div>+7 (499) 702 41 41</div>
-            <div>+7 (495) 438 18 47</div>
+<div><a style="color:#0070C0;text-decoration:none;cursor:text;">+7 (499) 702 41 41</a></div>
+<div><a style="color:#0070C0;text-decoration:none;cursor:text;">+7 (495) 438 18 47</a></div>
         </div>
     `;
+
+    // 2. Личная подпись для li.nizamutdinova@mpgu.su
+    const personalSignatureHtml = `
+        <br><div style="font-size:12pt;color:#0070C0;font-family:'Times New Roman',Times,serif;font-weight:bold;font-style:italic;">
+            <div>С Уважением!</div>
+            <div>Любовь Игоревна Низамутдинова,</div>
+            <div>ведущий специалист по учебно-методической работе</div>
+            <div>Управления по организации приёма поступающих МПГУ</div>
+            <div>Контактные номера телефонов:</div>
+<div><a style="color:#0070C0;text-decoration:none;cursor:text;">+7 (499) 702 41 41</a></div>
+<div><a style="color:#0070C0;text-decoration:none;cursor:text;">+7 (495) 438 18 47</a></div>
+<div><a style="color:#0070C0;text-decoration:none;cursor:text;">+7 (499) 400-02-48 (доб. 1631)</a></div>
+        </div>
+    `;
+
+    // Автоматически выбираем нужную подпись в зависимости от адреса в C6
+    const isPersonalBox = data.fromAddress.toLowerCase() === 'li.nizamutdinova@mpgu.su';
+    const signatureHtml = isPersonalBox ? personalSignatureHtml : priemSignatureHtml;
 
     const callOwaApi = async (action, payload) => {
         return await browser.evalJs(`
@@ -179,6 +198,7 @@ async function main() {
     console.log(`Запускаем быструю рассылку (${data.recipients.length} писем)...`);
     const results = [];
     const startTime = Date.now();
+
     for (let i = 0; i < data.recipients.length; i++) {
         const person = data.recipients[i];
         const greeting = person.name ? `Здравствуйте, ${person.name}!` : 'Добрый день!';
@@ -333,7 +353,7 @@ async function main() {
             results.push({ row: person.row, status: `Ошибка: ${err.message}` });
         }
 
-        await delay(1000);
+        await delay(2000);
     }
 
     browser.close();
