@@ -1,4 +1,0 @@
-Start-Process msedge "--remote-debugging-port=9222", "--user-data-dir=$env:TEMP\EdgeMailBot", "https://mpgu.su"
-
-
-node send.js

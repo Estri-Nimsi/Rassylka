@@ -146,16 +146,13 @@ async function main() {
     }
 
     const signatureHtml = `
-        <br><div style="font-size:12pt;color:#000000;font-family:'Times New Roman',Times,serif;">
-            <div>__</div>
-            <div>Любовь Игоревна Низамутдинова,</div>
-            <div>ведущий специалист по учебно-методической работе</div>
-            <div>Управления по организации приёма поступающих</div>
-            <div>Московского педагогического государственного университета</div>
-            <br>
-            <div>Рабочий тел.:</div>
-            <div>+7 (495) 438-18-47</div>
-            <div>+7 (499) 400-02-48 (доб. 610)</div>
+        <br><div style="font-size:12pt;color:#0070C0;font-family:'Times New Roman',Times,serif;font-weight:bold;font-style:italic;">
+            <div>С Уважением!</div>
+            <div>Отдел по обеспечению деятельности</div>
+            <div>Приемной комиссии МПГУ</div>
+            <div>Контактные номера телефонов:</div>
+            <div>+7 (499) 702 41 41</div>
+            <div>+7 (495) 438 18 47</div>
         </div>
     `;
 
